@@ -7,7 +7,7 @@ const TopBlogs = () => {
   const { blogs } = useContext(Context);
 
   const topBlogsFiltered = useMemo(() => {
-    return blogs.filter((blog) => blog.latest !== true)
+    return blogs.filter((blog) => blog.latest === true)
   }, [blogs]);
 
   const topBlogs = topBlogsFiltered.slice(0, 8);
