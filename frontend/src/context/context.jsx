@@ -18,6 +18,7 @@ const ContextProvider = (props) => {
     const [policies, setPolicies] = useState([]);
     const [principles, setPrinciples] = useState([]);
     const [information, setInformation] = useState([]);
+    const [userProfile, setUserProfile] = useState({});
 
     const verifyUser = async () => {
         try {
@@ -38,6 +39,24 @@ const ContextProvider = (props) => {
     useEffect(() => {
         verifyUser();
     }, []);
+
+    // Fetching blogs 
+    const fetchUserProfile = async () => {
+        try {
+            const response = await axiosInstance.get('/api/v1/user/profile', { withCredentials: true });
+            if (response.data.success) {
+                setUserProfile(response.data.user);
+            }
+        } catch (error) {
+            toast.error(error.response?.data?.message);
+        }
+    }
+
+    useEffect(() => {
+        if (authState === 'authenticated') {
+            fetchUserProfile();
+        }
+    }, [authState]);
     
     const fetchBlogs = async () => {
         try {
@@ -134,7 +153,8 @@ const ContextProvider = (props) => {
         blogs, setBlogs,
         links, policies, principles, information,
         setLinks, setPolicies, setPrinciples, setInformation,
-    }), [authState, blogs, links, policies, principles, information]);
+        userProfile, fetchUserProfile,
+    }), [authState, userProfile, blogs, links, policies, principles, information]);
 
     return (
         <>

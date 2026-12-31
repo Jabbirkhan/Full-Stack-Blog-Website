@@ -8,8 +8,8 @@ import Loader from './loader.jsx'
 
 const Navbar = () => {
 
-  const { authState, setAuthState, navigate } = useContext(Context);
-
+  const { authState, setAuthState, navigate, userProfile } = useContext(Context);
+  const profile = userProfile || {};
   const [visible, setVisible] = useState(false);
   const [loader, setLoader] = useState(false);
 

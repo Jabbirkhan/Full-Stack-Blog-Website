@@ -1,7 +1,7 @@
 import { Router } from "express";
 import {
     handleGithubCallback, handleGoogleCallback, resetPassword, sendContactMessage, sendResetPasswordOtp,
-    sendVerifyEmailOtp, userLogin, userLogout, userRegistration, userVerify, verifyEmailOtp,
+    sendVerifyEmailOtp, userLogin, userLogout, userProfile, userRegistration, userVerify, verifyEmailOtp,
     verifyResetPasswordOtp
 } from "../controllers/userControllers.js";
 import passport from "passport";
@@ -18,6 +18,7 @@ const userRouter = Router();
 userRouter.route('/register').post(userRegistration); 
 userRouter.route('/login').post(userLogin);
 userRouter.route('/verifyuser').get(userAuth, userVerify);
+userRouter.route('/profile').get(userAuth, userProfile);
 userRouter.route('/logout').post(userLogout);
 
 userRouter.route('/send-verify-email-otp').get(userAuth, sendVerifyEmailOtp);
