@@ -410,7 +410,6 @@ export {
   handleGithubCallback,
   userVerify,
   userLogout,
-  userProfile,
   sendContactMessage,
   sendVerifyEmailOtp, verifyEmailOtp, sendResetPasswordOtp, verifyResetPasswordOtp, resetPassword,
 };
