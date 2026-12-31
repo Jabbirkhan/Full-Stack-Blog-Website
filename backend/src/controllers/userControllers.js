@@ -86,7 +86,7 @@ const userLogin = async (req, res) => {
     if (!ispasswordValid) {
       return res
         .status(400)
-        .json({ success: false, message: "Password is invalid" });
+        .json({ success: false, message: "Invalid credentials" });
     }
 
     const blog2UserToken = createToken(user._id);
