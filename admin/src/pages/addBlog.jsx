@@ -9,7 +9,7 @@ import "highlight.js/styles/github.css";
 import axiosInstance from '../utils/axiosInstance.js';
 
 const AddBlog = () => {
-  const { authState, navigate, setBlogs } = useContext(Context);
+  const { authState, navigate, setAllBlogs } = useContext(Context);
 
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
@@ -102,7 +102,7 @@ const AddBlog = () => {
 
       const response = await axiosInstance.post('/api/v1/admin/addblog', formData, { withCredentials: true });
       if (response.data.success) {
-        setBlogs((prev)=> [...prev, response.data.blog]);
+        setAllBlogs((prev)=> [...prev, response.data.blog]);
         toast.success(response.data.message || "Blog uploaded successfully");
         navigate('/blogs');
         setTitle('')
