@@ -8,8 +8,8 @@ import Loader from './loader.jsx'
 
 const Navbar = () => {
 
-  const { authState, setAuthState, navigate, userProfile } = useContext(Context);
-  const profile = userProfile || {};
+  const { authState, setAuthState, navigate } = useContext(Context);
+
   const [visible, setVisible] = useState(false);
   const [loader, setLoader] = useState(false);
 
@@ -72,7 +72,6 @@ const Navbar = () => {
             <FaUserCircle className='text-4xl hidden sm:flex hover:text-blue-400 transition-all duration-200 cursor-pointer' />
             <div className='w-[150px] absolute z-10 hidden group-hover:block top-9 right-0 bg-white shadow-md p-1 text-sm'>
               <div className='w-full flex flex-col gap-2'>
-                <Link className='hover:text-blue-400 px-4 transition-all duration-200 cursor-pointer'>Profile</Link>
                 {profile.isAccountVerified ? (
                   <p className="hover:text-blue-400 px-4 transition-all duration-200 cursor-ointer">
                     Verified
